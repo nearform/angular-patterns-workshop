@@ -41,8 +41,8 @@
       "unitTestRunner": "jest"
     },
     "@nx/angular:component": {
-      "type": "component",
       "style": "none",
+      "type": "component",
       "standalone": true,
       "inlineTemplate": true,
       "skipTests": true,
