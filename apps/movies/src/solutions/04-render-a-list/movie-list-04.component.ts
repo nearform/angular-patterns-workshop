@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { MatListModule } from '@angular/material/list';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatCardModule } from '@angular/material/card';
@@ -11,7 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
   selector: 'app-solution-04',
   imports: [
-    CommonModule,
+    AsyncPipe,
     MatListModule,
     MatSliderModule,
     MatCardModule,
@@ -23,7 +23,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
   template: `
     @if (movies$ | async; as movies) {
       <div class="stack">
-        @for (movie of movies; track movie) {
+        @for (movie of movies; track movie.id) {
           <mat-card>
             <mat-card-header>
               <mat-card-title>{{ movie.title }}</mat-card-title>

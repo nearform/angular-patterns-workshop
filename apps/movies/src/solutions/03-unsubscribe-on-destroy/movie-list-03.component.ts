@@ -9,7 +9,6 @@ import { Movie03Service } from './movie-03.service';
 
 @Component({
   selector: 'app-solution-03',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `<p>Hello world!!!</p>`,
 })

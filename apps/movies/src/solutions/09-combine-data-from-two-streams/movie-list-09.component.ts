@@ -4,7 +4,7 @@ import {
   OnInit,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { MatListModule } from '@angular/material/list';
 import { combineLatest, map, Subject, switchMap, takeUntil } from 'rxjs';
 import { MatSliderModule } from '@angular/material/slider';
@@ -19,7 +19,7 @@ import { MovieSummaryCard09Component } from './movie-summary-card-09.component';
 @Component({
   selector: 'app-solution-09',
   imports: [
-    CommonModule,
+    AsyncPipe,
     MatListModule,
     MatSliderModule,
     MatCardModule,
@@ -41,17 +41,15 @@ import { MovieSummaryCard09Component } from './movie-summary-card-09.component';
         </div>
       }
       @if (!movies.isLoading) {
-        @if (movies$ | async; as movies) {
-          <div class="stack">
-            @for (movie of movies.data; track movie) {
-              <app-movie-summary-card
-                [movie]="movie"
-                (addToWatchlist)="addToWatchlist$.next($event)"
-              >
-              </app-movie-summary-card>
-            }
-          </div>
-        }
+        <div class="stack">
+          @for (movie of movies.data; track movie.id) {
+            <app-movie-summary-card
+              [movie]="movie"
+              (addToWatchlist)="addToWatchlist$.next($event)"
+            >
+            </app-movie-summary-card>
+          }
+        </div>
       }
     }
   `,

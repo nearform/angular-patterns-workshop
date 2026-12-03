@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Movie05Service } from './movie-05.service';
 import { MatListModule } from '@angular/material/list';
 import { MatSliderModule } from '@angular/material/slider';
@@ -12,7 +12,7 @@ import { MovieSummaryCard05Component } from './movie-summary-card-05.component';
 @Component({
   selector: 'app-solution-05',
   imports: [
-    CommonModule,
+    AsyncPipe,
     MatListModule,
     MatSliderModule,
     MatCardModule,
@@ -25,7 +25,7 @@ import { MovieSummaryCard05Component } from './movie-summary-card-05.component';
   template: `
     @if (movies$ | async; as movies) {
       <div class="stack">
-        @for (movie of movies; track movie) {
+        @for (movie of movies; track movie.id) {
           <app-movie-summary-card [movie]="movie"></app-movie-summary-card>
         }
       </div>

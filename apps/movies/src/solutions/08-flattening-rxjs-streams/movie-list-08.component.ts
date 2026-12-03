@@ -4,7 +4,7 @@ import {
   OnInit,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Movie08Service } from './movie-08.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCardModule } from '@angular/material/card';
@@ -15,7 +15,7 @@ import { MovieSummaryCard08Component } from './movie-summary-card-08.component';
 @Component({
   selector: 'app-solution-08',
   imports: [
-    CommonModule,
+    AsyncPipe,
     MatProgressSpinnerModule,
     MatCardModule,
     MatButtonModule,
@@ -35,7 +35,7 @@ import { MovieSummaryCard08Component } from './movie-summary-card-08.component';
       }
       @if (!movies.isLoading) {
         <div class="stack">
-          @for (movie of movies.data; track movie) {
+          @for (movie of movies.data; track movie.id) {
             <app-movie-summary-card
               [movie]="movie"
               (addToWatchList)="addToWatchlist$.next($event)"

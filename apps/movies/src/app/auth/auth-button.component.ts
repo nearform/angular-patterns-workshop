@@ -4,7 +4,7 @@ import {
   OnInit,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { map, Subject, switchMap, takeUntil } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,7 +12,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-auth-button',
-  imports: [CommonModule, MatButtonModule],
+  imports: [AsyncPipe, MatButtonModule],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './auth-button.component.html',
 })
