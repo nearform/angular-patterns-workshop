@@ -23,9 +23,9 @@ jobs:
           node-version-file: '.nvmrc'
       - run: |
           npm ci
-          npm run lint
+          npm run lint -- --output-style=static
           npm run test
-          npm run build
+          npm run build -- --output-style=static
 
   automerge:
     name: Merge dependabot's PRs

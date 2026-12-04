@@ -66,7 +66,7 @@ export class MovieList10Component implements OnInit, OnDestroy {
   ]).pipe(
     map(([moviesQuery, watchlistQuery]) => ({
       isLoading: moviesQuery.isLoading || watchlistQuery.isLoading,
-      data: withWatchlistFlag(moviesQuery?.data, watchlistQuery?.data),
+      data: withWatchlistFlag(moviesQuery.data, watchlistQuery.data),
     })),
   );
 

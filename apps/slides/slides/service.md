@@ -3,7 +3,7 @@
 <div class="dense">
 
 - An Angular service is a TypeScript class that can be used to share business or data access logic across an application
-- Services can be marked as injectable using the [`@Injectable`](https://angular.dev/guide/di) decorator
+- Services can be marked as injectable using the [`@Injectable`](https://angular.dev/api/core/Injectable) decorator
 - Setting `providedIn` to `root` ensures that Angular creates a single, shared instance and injects it into any class requesting the service
 
 ```typescript

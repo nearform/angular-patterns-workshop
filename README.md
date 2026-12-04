@@ -28,6 +28,7 @@ Open and follow the slide deck at https://nearform.github.io/angular-patterns-wo
   - Update the `apiKey` property with the value of your API key
   - The development environment file is already ignored by Git; do not commit it or any API keys. The tracked environment file should retain its placeholder values
 - `npm run movies` to start the application
+  - If `environment.development.ts` is missing, this command exits immediately with a success code and no error; create the file as described above
   - To complete the exercises you will need to be signed in to TMDB
   - To sign in, select the "Login" button in the top right of the UI
 - `npm run slides` to start the slide deck (optional)

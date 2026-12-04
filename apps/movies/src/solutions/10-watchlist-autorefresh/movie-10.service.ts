@@ -72,7 +72,7 @@ export class Movie10Service {
       this.authService.user$,
       this.watchlistUpdated$.pipe(startWith(null)),
     ]).pipe(
-      map(([userId]) => userId),
+      map(([user]) => user?.id),
       filter(Boolean),
       switchMap((userId) =>
         this.api.get<PagedApi<MovieSummaryApi>>(
