@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { map, startWith, throwError } from 'rxjs';
 import { AuthService } from '../../app/services/auth.service';
 import { ApiService } from '../../app/services/api.service';
@@ -15,7 +15,8 @@ import {
   providedIn: 'root',
 })
 export class Movie07Service {
-  constructor(private api: ApiService, private authService: AuthService) {}
+  private api = inject(ApiService);
+  private authService = inject(AuthService);
 
   // See https://developer.themoviedb.org/reference/movie-popular-list
   getPopular() {

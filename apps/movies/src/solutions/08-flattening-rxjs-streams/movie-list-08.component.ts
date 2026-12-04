@@ -1,15 +1,17 @@
 import {
   Component,
-  OnDestroy,
+  DestroyRef,
   OnInit,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AsyncPipe } from '@angular/common';
 import { Movie08Service } from './movie-08.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-import { Subject, switchMap, takeUntil } from 'rxjs';
+import { Subject, switchMap } from 'rxjs';
 import { MovieSummaryCard08Component } from './movie-summary-card-08.component';
 
 @Component({
@@ -38,7 +40,7 @@ import { MovieSummaryCard08Component } from './movie-summary-card-08.component';
           @for (movie of movies.data; track movie.id) {
             <app-movie-summary-card
               [movie]="movie"
-              (addToWatchList)="addToWatchlist$.next($event)"
+              (addToWatchlist)="addToWatchlist$.next($event)"
             >
             </app-movie-summary-card>
           }
@@ -47,18 +49,19 @@ import { MovieSummaryCard08Component } from './movie-summary-card-08.component';
     }
   `,
 })
-export class MovieList08Component implements OnInit, OnDestroy {
-  private onDestroy$ = new Subject<void>();
+export class MovieList08Component implements OnInit {
+  private moviesService = inject(Movie08Service);
+  private destroyRef = inject(DestroyRef);
+
   addToWatchlist$ = new Subject<number>();
   movies$ = this.moviesService.getPopular();
-
-  constructor(private moviesService: Movie08Service) {}
 
   ngOnInit() {
     this.addToWatchlist$
       .pipe(
-        takeUntil(this.onDestroy$),
         switchMap((id) => this.moviesService.postWatchlist(id, true)),
+        // Last in the pipe, so that in flight requests are also cancelled
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
         complete: () => {
@@ -67,9 +70,5 @@ export class MovieList08Component implements OnInit, OnDestroy {
           console.log('complete');
         },
       });
-  }
-
-  ngOnDestroy() {
-    this.onDestroy$.next();
   }
 }

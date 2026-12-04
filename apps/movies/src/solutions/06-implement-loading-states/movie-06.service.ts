@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
   PagedApi,
   MovieSummary,
@@ -13,7 +13,7 @@ import { tmdbPosterThumbnailUrl } from '@app/utilities';
   providedIn: 'root',
 })
 export class Movie06Service {
-  constructor(private api: ApiService) {}
+  private api = inject(ApiService);
 
   // See https://developer.themoviedb.org/reference/movie-popular-list
   getPopular() {

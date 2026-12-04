@@ -1,9 +1,8 @@
 import {
   Component,
-  EventEmitter,
-  Input,
-  Output,
   ChangeDetectionStrategy,
+  input,
+  output,
 } from '@angular/core';
 
 import { MatCardModule } from '@angular/material/card';
@@ -17,13 +16,13 @@ import { MatButtonModule } from '@angular/material/button';
   template: `
     <mat-card>
       <mat-card-header>
-        <mat-card-title>{{ movie.title }}</mat-card-title>
+        <mat-card-title>{{ movie().title }}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <div class="flex">
-          <img [src]="movie.poster" [alt]="movie.title" />
+          <img [src]="movie().poster" [alt]="movie().title" />
           <p>
-            {{ movie.overview }}
+            {{ movie().overview }}
           </p>
         </div>
       </mat-card-content>
@@ -31,7 +30,7 @@ import { MatButtonModule } from '@angular/material/button';
         <button
           mat-stroked-button
           color="primary"
-          (click)="addToWatchList.emit(movie.id)"
+          (click)="addToWatchlist.emit(movie().id)"
         >
           Add to watchlist
         </button>
@@ -40,7 +39,6 @@ import { MatButtonModule } from '@angular/material/button';
   `,
 })
 export class MovieSummaryCard08Component {
-  @Input()
-  movie!: MovieSummary;
-  @Output() addToWatchList = new EventEmitter<number>();
+  readonly movie = input.required<MovieSummary>();
+  readonly addToWatchlist = output<number>();
 }

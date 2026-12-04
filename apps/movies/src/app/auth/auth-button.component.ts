@@ -1,11 +1,13 @@
 import {
   Component,
-  OnDestroy,
+  DestroyRef,
   OnInit,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AsyncPipe } from '@angular/common';
-import { map, Subject, switchMap, takeUntil } from 'rxjs';
+import { map, Subject, switchMap } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
@@ -16,21 +18,20 @@ import { Router } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './auth-button.component.html',
 })
-export class AuthButtonComponent implements OnInit, OnDestroy {
+export class AuthButtonComponent implements OnInit {
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
+
   private clickSignIn$ = new Subject<void>();
   private clickSignOut$ = new Subject<void>();
-  onDestroy$ = new Subject<void>();
+
   loggedOut$ = this.authService.loggedOut$;
   loggedIn$ = this.authService.loggedOut$.pipe(map((loggedOut) => !loggedOut));
 
   userName$ = this.authService.state$.pipe(
     map((state) => state.user?.username),
   );
-
-  constructor(
-    private authService: AuthService,
-    private router: Router,
-  ) {}
 
   login() {
     this.clickSignIn$.next();
@@ -44,19 +45,15 @@ export class AuthButtonComponent implements OnInit, OnDestroy {
     this.clickSignIn$
       .pipe(
         switchMap(() => this.authService.requestAuthenticationRedirect()),
-        takeUntil(this.onDestroy$),
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((url) => (window.location.href = url));
 
     this.clickSignOut$
       .pipe(
         switchMap(() => this.authService.signOut()),
-        takeUntil(this.onDestroy$),
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe(() => this.router.navigate(['/']));
-  }
-
-  ngOnDestroy() {
-    this.onDestroy$.next();
   }
 }

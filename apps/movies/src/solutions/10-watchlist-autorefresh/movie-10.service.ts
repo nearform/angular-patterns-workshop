@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
   combineLatest,
   filter,
@@ -24,10 +24,11 @@ import { AuthService } from '../../app/services/auth.service';
   providedIn: 'root',
 })
 export class Movie10Service {
+  private api = inject(ApiService);
+  private authService = inject(AuthService);
+
   // Triggered after an update to the watchlist and used to re-trigger watchlist query
   private watchlistUpdated$ = new Subject<void>();
-
-  constructor(private api: ApiService, private authService: AuthService) {}
 
   // See https://developer.themoviedb.org/reference/movie-popular-list
   getPopular() {

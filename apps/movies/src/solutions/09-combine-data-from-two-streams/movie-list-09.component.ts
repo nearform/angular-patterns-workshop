@@ -1,12 +1,14 @@
 import {
   Component,
-  OnDestroy,
+  DestroyRef,
   OnInit,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AsyncPipe } from '@angular/common';
 import { MatListModule } from '@angular/material/list';
-import { combineLatest, map, Subject, switchMap, takeUntil } from 'rxjs';
+import { combineLatest, map, Subject, switchMap } from 'rxjs';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -54,8 +56,9 @@ import { MovieSummaryCard09Component } from './movie-summary-card-09.component';
     }
   `,
 })
-export class MovieList09Component implements OnInit, OnDestroy {
-  onDestroy$ = new Subject<void>();
+export class MovieList09Component implements OnInit {
+  private moviesService = inject(Movie09Service);
+  private destroyRef = inject(DestroyRef);
 
   addToWatchlist$ = new Subject<number>();
   movies$ = combineLatest([
@@ -68,18 +71,13 @@ export class MovieList09Component implements OnInit, OnDestroy {
     })),
   );
 
-  constructor(private moviesService: Movie09Service) {}
-
   ngOnInit() {
     this.addToWatchlist$
       .pipe(
-        takeUntil(this.onDestroy$),
         switchMap((movieId) => this.moviesService.postWatchlist(movieId, true)),
+        // Last in the pipe, so that in flight requests are also cancelled
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe();
-  }
-
-  ngOnDestroy() {
-    this.onDestroy$.next();
   }
 }
