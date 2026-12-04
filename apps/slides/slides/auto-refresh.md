@@ -30,7 +30,7 @@ flowchart LR
 - Combine this with the stream in the watchlist query (taking care not to block the stream)
 - After posting to the watchlist in the service, trigger the watchlist updated Subject
 - As a bonus, update the movie summary card to show a "Remove from watchlist" button that removes the movie from the user's watchlist
-- 💡For this you will need to use another `*ngIf` attribute in the template or an `else` block as part of the existing `*ngIf` attribute
+- 💡For this you will need to use another `@if` block in the template or an `@else` block following the existing `@if` block
 - 💡You will need to add another output to the movie summary card component to emit the remove event to be handled in the movie list component
 
 </div>

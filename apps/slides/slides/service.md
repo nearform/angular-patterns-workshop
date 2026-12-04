@@ -3,7 +3,7 @@
 <div class="dense">
 
 - An Angular service is a TypeScript class that can be used to share business or data access logic across an application
-- Services can be marked as injectable using the [`@Injectable`](https://angular.io/guide/dependency-injection) decorator
+- Services can be marked as injectable using the [`@Injectable`](https://angular.dev/api/core/Injectable) decorator
 - Setting `providedIn` to `root` ensures that Angular creates a single, shared instance and injects it into any class requesting the service
 
 ```typescript
@@ -25,7 +25,7 @@ export class MovieService {
 
 <div class="dense">
 
-- Angular supports defining differently named [build configurations](https://angular.io/guide/build) for your project, such as `development` and `staging`, with different defaults
+- Angular supports defining differently named [build configurations](https://angular.dev/tools/cli/environments) for your project, such as `development` and `staging`, with different defaults
 - The build, serve, and test commands can replace files with appropriate versions for your intended target environment
 - For example, you can define an `environment.ts` with default configuration:
 
@@ -70,7 +70,7 @@ import { environment } from 'environments/environment';
 
 <div class="dense">
 
-- Angular provides a stream based [`HttpClient`](https://angular.io/guide/http) for making HTTP requests
+- Angular provides a stream based [`HttpClient`](https://angular.dev/guide/http) for making HTTP requests
 
 ```typescript
 class MyService implements OnInit {

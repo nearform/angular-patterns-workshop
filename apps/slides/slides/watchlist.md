@@ -33,7 +33,7 @@ export class MyComponent {
 }
 ```
 
-- The parent can use [event binding](https://angular.io/guide/event-binding) to handle the event:
+- The parent can use [event binding](https://angular.dev/guide/templates/event-listeners) to handle the event:
 
 ```html
 <my-component (onNewItem)="handleNewItem($event)"></my-component>
@@ -70,7 +70,7 @@ return throwError(() => new Error('There was an error'));
 - 💡 See the [TMDB API Documentation](https://developers.themoviedb.org/3/account/add-to-watchlist) for details of the request body and response
 - You can inject the provided `AuthService` to access the current user id using `currentUser()?.id`
 - 💡 You should use the `throwError` operator to handle the case of no current user
-- Add a **watch** button to the movie summary card component and use [event binding](https://angular.io/guide/event-binding) to handle the button `click` event
+- Add a **watch** button to the movie summary card component and use [event binding](https://angular.dev/guide/templates/event-listeners) to handle the button `click` event
 - Invoke the mutation on the movie service when the **watch** button is clicked
 
 </div>
