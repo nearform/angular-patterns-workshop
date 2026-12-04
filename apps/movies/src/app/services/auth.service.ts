@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { ApiService } from './api.service';
 import {
   BehaviorSubject,
@@ -71,6 +71,9 @@ const defaultState: AuthState = {
   providedIn: 'root',
 })
 export class AuthService {
+  private api = inject(ApiService);
+  private sessionService = inject(SessionService);
+
   private _state$ = new BehaviorSubject<AuthState>({
     ...defaultState,
     requestToken: localStorage.getItem(LOCALSTORAGE_AUTH_REQUEST_TOKEN_KEY),
@@ -92,11 +95,6 @@ export class AuthService {
       return this.fetchUser();
     })
   );
-
-  constructor(
-    private api: ApiService,
-    private sessionService: SessionService
-  ) {}
 
   currentUser() {
     return this._state$.getValue().user;

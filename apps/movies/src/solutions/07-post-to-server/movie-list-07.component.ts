@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { Movie07Service } from './movie-07.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -32,7 +32,7 @@ import { MovieSummaryCard07Component } from './movie-summary-card-07.component';
           @for (movie of movies.data; track movie.id) {
             <app-movie-summary-card
               [movie]="movie"
-              (addToWatchList)="addToWatchlist($event)"
+              (addToWatchlist)="addToWatchlist($event)"
             >
             </app-movie-summary-card>
           }
@@ -42,9 +42,9 @@ import { MovieSummaryCard07Component } from './movie-summary-card-07.component';
   `,
 })
 export class MovieList07Component {
-  movies$ = this.moviesService.getPopular();
+  private moviesService = inject(Movie07Service);
 
-  constructor(private moviesService: Movie07Service) {}
+  movies$ = this.moviesService.getPopular();
 
   addToWatchlist(id: number) {
     this.moviesService.postWatchlist(id, true).subscribe();

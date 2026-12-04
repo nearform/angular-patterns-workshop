@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core'
+import { inject, Injectable } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
 import { environment } from '../../environments/environment'
 import { SessionService } from './session.service'
@@ -9,15 +9,11 @@ const API_VERSION = 3
   providedIn: 'root'
 })
 export class ApiService {
-  headers: Record<string, string | string[]>
+  private http = inject(HttpClient)
+  private accessTokenService = inject(SessionService)
 
-  constructor(
-    private http: HttpClient,
-    private accessTokenService: SessionService
-  ) {
-    this.headers = {
-      'Content-Type': 'application/json;charset=utf-8'
-    }
+  headers: Record<string, string | string[]> = {
+    'Content-Type': 'application/json;charset=utf-8'
   }
 
   private toUrl(path: string): string {

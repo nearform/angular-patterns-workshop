@@ -1,4 +1,9 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ChangeDetectionStrategy,
+  inject,
+} from '@angular/core';
 import { Movie02Service } from './movie-02.service';
 
 @Component({
@@ -7,7 +12,7 @@ import { Movie02Service } from './movie-02.service';
   template: `<p>Hello world!!!</p>`,
 })
 export class MovieList02Component implements OnInit {
-  constructor(private movieService: Movie02Service) {}
+  private movieService = inject(Movie02Service);
 
   ngOnInit() {
     this.movieService.getPopular().subscribe((movies) => {

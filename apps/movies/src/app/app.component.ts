@@ -1,16 +1,17 @@
 import { RouterModule } from '@angular/router';
 import {
   Component,
-  OnDestroy,
+  DestroyRef,
   OnInit,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthButtonComponent } from './auth/auth-button.component';
 import { AuthService } from './services/auth.service';
-import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   imports: [
@@ -25,20 +26,16 @@ import { Subject, takeUntil } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app.component.css'],
 })
-export class AppComponent implements OnInit, OnDestroy {
+export class AppComponent implements OnInit {
+  private authService = inject(AuthService);
+  private destroyRef = inject(DestroyRef);
+
   title = 'angular-patterns-workshop';
 
-  onDestroy$ = new Subject<void>();
-
-  constructor(private authService: AuthService) {}
   ngOnInit() {
     this.authService
       .restoreSession()
-      .pipe(takeUntil(this.onDestroy$))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe();
-  }
-
-  ngOnDestroy() {
-    this.onDestroy$.next();
   }
 }
