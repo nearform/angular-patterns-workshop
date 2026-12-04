@@ -33,7 +33,7 @@ layout: center
 
 ```typescript
 class MyComponent implements OnInit, OnDestroy {
-  constructor(private logger: LoggerService) {}
+  private logger = inject(LoggerService);
 
   ngOnInit() {
     this.logger.log('OnInit');

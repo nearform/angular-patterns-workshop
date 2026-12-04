@@ -2,13 +2,13 @@
 
 <div class="dense">
 
-- A common pattern in Angular for sharing data between parent and child components is to use the `@Input` decorator:
+- A common pattern in Angular for sharing data between parent and child components is to use the [`input`](https://angular.dev/guide/components/inputs) function:
 
 </div>
 
 ```mermaid
 flowchart TD
-    movie-list(Movie List Component) -->|"@Input() movie"| movie-summary(Movie Summary Component)
+    movie-list(Movie List Component) -->|"movie = input()"| movie-summary(Movie Summary Component)
 ```
 
 ---
@@ -17,11 +17,11 @@ flowchart TD
 
 <div class="dense">
 
-- You can define an `@Input` for values that your component receives from its parent:
+- You can define an `input` for values that your component receives from its parent:
 
 ```typescript
 class MyComponent {
-  @Input() title: string;
+  readonly title = input<string>();
 }
 ```
 
@@ -31,6 +31,8 @@ class MyComponent {
 <my-component title="title"></my-component>
 <my-component [title]="title"></my-component>
 ```
+
+- An input is a signal: call it to read the current value, e.g. `{{ title() }}` in the component's own template
 
 </div>
 
@@ -45,7 +47,7 @@ class MyComponent {
 - Bind the movie image to an `img` tag's `src` attribute, and the movie title to the `alt` attribute using [property binding](https://angular.dev/guide/templates/binding)
 - 💡 Speed things up by copying and pasting the relevant code from the movie list component (while removing the `@for` block)
 - 💡 You will need to convert the relative `poster_path` to an absolute URL using the `tmdbPosterThumbnailUrl` utility provided in `@app/utilities`
-- 💡 Add a non-null assertion to the `movie` (`@Input() movie!: MovieSummary;`) property to let TypeScript know that you will always pass this to the component (or alternatively use [a more comprehensive approach](https://timdeschryver.dev/blog/required-input-parameters) for required inputs)
+- 💡 Declare the `movie` input as required (`readonly movie = input.required<MovieSummary>();`) so that Angular reports an error if a parent does not pass it, and read it in the template as `movie()`, e.g. `movie().title`
 - 💡 Surround the image and overview in a container with a `flex` class to place the image and text next to each other
 
 </div>

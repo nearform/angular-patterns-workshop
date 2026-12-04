@@ -2,12 +2,12 @@
 
 <div class="dense">
 
-- Using the Angular `@Output` decorator, the application can respond to UI events:
+- Using the Angular [`output`](https://angular.dev/guide/components/outputs) function, the application can respond to UI events:
 
 ```mermaid
 flowchart TD
-    movie-list(Movie List Component) -->|"@Input() movie"| movie-summary(Movie Summary Component)
-    movie-summary -->|"@Output() addToWatchlist"|movie-list
+    movie-list(Movie List Component) -->|"movie = input()"| movie-summary(Movie Summary Component)
+    movie-summary -->|"addToWatchlist = output()"|movie-list
 ```
 
 </div>
@@ -18,17 +18,16 @@ flowchart TD
 
 <div class="dense">
 
-- The `@Output` decorator allows child components to raise events that can be handled within a parent
-- To raise an event, an `@Output()` must have the type of `EventEmitter`
-- This is a generic type that takes the type of the value emitted
+- The `output` function allows child components to raise events that can be handled within a parent
+- It is a generic function that takes the type of the value emitted
 - The child can invoke the `emit` method to publish the value:
 
 ```typescript
 export class MyComponent {
-  @Output() onNewItem = new EventEmitter<string>();
+  readonly newItem = output<string>();
 
   addNewItem(value: string) {
-    this.onNewItem.emit(value);
+    this.newItem.emit(value);
   }
 }
 ```
@@ -36,7 +35,7 @@ export class MyComponent {
 - The parent can use [event binding](https://angular.dev/guide/templates/event-listeners) to handle the event:
 
 ```html
-<my-component (onNewItem)="handleNewItem($event)"></my-component>
+<my-component (newItem)="handleNewItem($event)"></my-component>
 ```
 
 </div>

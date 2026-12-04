@@ -73,14 +73,16 @@ import { environment } from 'environments/environment';
 - Angular provides a stream based [`HttpClient`](https://angular.dev/guide/http) for making HTTP requests
 
 ```typescript
-class MyService implements OnInit {
-  constructor(private http: HttpClient) {}
+class MyService {
+  private http = inject(HttpClient);
 
-  ngOnInit() {
-    this.http.get<Config>('config').subscribe((data) => console.log(data));
+  getConfig() {
+    return this.http.get<Config>('config');
   }
 }
 ```
+
+- The [`inject`](https://angular.dev/api/core/inject) function asks Angular for a dependency, here from a field initializer
 
 - 💡 You should always unsubscribe from an Observable when a component is destroyed - this is covered in the next step
 - 💡 This workshop provides an `ApiService` that wraps the `HttpClient` and adds authentication headers
@@ -97,7 +99,7 @@ class MyService implements OnInit {
 - Create an Angular service (in the `start-here` directory) to retrieve **popular movies** from the [The Movie Database](https://www.themoviedb.org/) (TMDB)
 - Your service method will return a stream to which components and templates can subscribe
 - Use the `pipe` and `map` operators to map the stream values into a collection of movies (`id`, `title`, and `overview`)
-- 💡 Inject the `ApiService` into your service constructor and use it to make an HTTP GET request to `movie/popular`
+- 💡 Inject the `ApiService` into your service with `inject(ApiService)` and use it to make an HTTP GET request to `movie/popular`
 - 💡 See the [TMDB API Documentation](https://developer.themoviedb.org/reference/movie-popular-list) for details on the response shape
 - 💡 You will need to create a TMDB account and add your **API Key (v3 auth)** to a development environment file (`apps/movies/src/environments/environment.development.ts`):
 
@@ -113,7 +115,7 @@ apiKey: '<YOUR_API_KEY_HERE>',
 
 <div class="dense">
 
-- Inject your service into your movie list component via the constructor
+- Inject your service into your movie list component with `inject()`
 - To test your service response, you can subscribe to your _get popular movies_ method from the component and `console.log` any values from the stream
 - 💡 You can implement the `OnInit` interface and subscribe to the stream within the component's `ngOnInit` lifecycle event
 
