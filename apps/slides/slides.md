@@ -13,7 +13,7 @@ lineNumbers: false
 
 <div class="copyright">
 
-© Copyright 2023 NearForm Ltd. All Rights Reserved.
+© Copyright 2026 NearForm Ltd. All Rights Reserved.
 
 </div>
 

@@ -15,7 +15,7 @@ import { tmdbPosterThumbnailUrl } from '@app/utilities';
 export class Movie06Service {
   constructor(private api: ApiService) {}
 
-  // See https://developers.themoviedb.org/3/movies/get-popular-movies
+  // See https://developer.themoviedb.org/reference/movie-popular-list
   getPopular() {
     return this.api.get<PagedApi<MovieSummaryApi>>('movie/popular').pipe(
       map(

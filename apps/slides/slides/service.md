@@ -97,9 +97,9 @@ class MyService implements OnInit {
 - Create an Angular service (in the `start-here` directory) to retrieve **popular movies** from the [The Movie Database](https://www.themoviedb.org/) (TMDB)
 - Your service method will return a stream to which components and templates can subscribe
 - Use the `pipe` and `map` operators to map the stream values into a collection of movies (`id`, `title`, and `overview`)
-- 💡 Inject the `ApiService` into your service constructor and use it to make an HTTP GET request to `movies/popular`
-- 💡 See the [TMDB API Documentation](https://developers.themoviedb.org/3/movies/get-popular-movies) for details on the response shape
-- 💡 You will need to create a TMDB account and add your **API Key (v3 auth)** to a development environment file (`src/environments/environment.development.ts`):
+- 💡 Inject the `ApiService` into your service constructor and use it to make an HTTP GET request to `movie/popular`
+- 💡 See the [TMDB API Documentation](https://developer.themoviedb.org/reference/movie-popular-list) for details on the response shape
+- 💡 You will need to create a TMDB account and add your **API Key (v3 auth)** to a development environment file (`apps/movies/src/environments/environment.development.ts`):
 
 ```typescript
 apiKey: '<YOUR_API_KEY_HERE>',

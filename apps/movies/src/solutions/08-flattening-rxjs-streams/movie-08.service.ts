@@ -17,7 +17,7 @@ import {
 export class Movie08Service {
   constructor(private api: ApiService, private authService: AuthService) {}
 
-  // See https://developers.themoviedb.org/3/movies/get-popular-movies
+  // See https://developer.themoviedb.org/reference/movie-popular-list
   getPopular() {
     return this.api.get<PagedApi<MovieSummaryApi>>('movie/popular').pipe(
       map(
@@ -35,7 +35,7 @@ export class Movie08Service {
     );
   }
 
-  // See https://developers.themoviedb.org/3/account/add-to-watchlist
+  // See https://developer.themoviedb.org/reference/account-add-to-watchlist
   postWatchlist(movieId: number, isAdding: boolean) {
     const userId = this.authService.currentUser()?.id;
     if (!userId) {

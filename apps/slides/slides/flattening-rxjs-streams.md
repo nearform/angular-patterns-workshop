@@ -32,7 +32,7 @@ this.returnsObservable().subscribe((success) => {
 // An Observable stream of paths
 const paths$ = of('/call-me-first', '/then-call-me');
 // Map value from source into inner Observable, when complete emit result and move to next
-const getResults$ = source.pipe(concatMap((path) => this.http.get(path)));
+const getResults$ = paths$.pipe(concatMap((path) => this.http.get(path)));
 
 getResults$.subscribe((response) => {
   // Will sequentially log the responses from the different paths

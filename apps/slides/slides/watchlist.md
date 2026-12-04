@@ -67,7 +67,7 @@ return throwError(() => new Error('There was an error'));
 
 - Add a mutation method to the movie service that adds a movie to a watchlist
 - You will need to POST to the **TMDB** `account/{userId}/watchlist` endpoint
-- 💡 See the [TMDB API Documentation](https://developers.themoviedb.org/3/account/add-to-watchlist) for details of the request body and response
+- 💡 See the [TMDB API Documentation](https://developer.themoviedb.org/reference/account-add-to-watchlist) for details of the request body and response
 - You can inject the provided `AuthService` to access the current user id using `currentUser()?.id`
 - 💡 You should use the `throwError` operator to handle the case of no current user
 - Add a **watch** button to the movie summary card component and use [event binding](https://angular.dev/guide/templates/event-listeners) to handle the button `click` event

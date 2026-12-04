@@ -17,7 +17,7 @@ layout: center
   - **HTML template** - what is rendered on the page
   - Optional **CSS styles**
 - Components are [standalone](https://angular.dev/guide/components#using-components) by default: they list their dependencies directly in `imports`, rather than receiving them through an NgModule
-- You can create components manually, or generate them via [Nx generators](https://nx.dev/packages/angular/generators/component)
+- You can create components manually, or generate them via [Nx generators](https://nx.dev/docs/technologies/angular/generators#component)
 
 </div>
 
