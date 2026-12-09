@@ -1,12 +1,6 @@
 {
-  // Image being used
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
-  // Pin Node to the version in .nvmrc (the image's default is older than engines.node allows)
-  "features": {
-    "ghcr.io/devcontainers/features/node:2": {
-      "version": "24.19.0"
-    }
-  },
+  // Node 24 image: its Node version satisfies engines.node in package.json
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   // Set minimum cpu
   "hostRequirements": {
     "cpus": 4
