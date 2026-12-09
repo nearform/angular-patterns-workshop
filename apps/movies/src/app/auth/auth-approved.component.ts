@@ -1,12 +1,13 @@
 import {
   Component,
-  OnDestroy,
+  DestroyRef,
   OnInit,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { Router } from '@angular/router';
-import { Subject, takeUntil } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
 import { AuthService } from '../services/auth.service';
 
@@ -16,24 +17,17 @@ import { AuthService } from '../services/auth.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './auth-approved.component.html',
 })
-export class AuthApprovedComponent implements OnDestroy, OnInit {
-  private readonly onDestroy$ = new Subject<void>();
-
-  constructor(
-    private authService: AuthService,
-    private router: Router,
-  ) {}
+export class AuthApprovedComponent implements OnInit {
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
 
   ngOnInit() {
     this.authService
       .completeSignIn()
-      .pipe(takeUntil(this.onDestroy$))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
         this.router.navigate(['/']);
       });
-  }
-
-  ngOnDestroy() {
-    this.onDestroy$.next();
   }
 }

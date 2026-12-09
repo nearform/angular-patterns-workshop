@@ -8,10 +8,11 @@ export default [
   {
     files: ['**/*.ts'],
     rules: {
-      // Angular ESLint 22 added these recommendations; retain the workshop's
-      // constructor injection and migrated Eager change-detection behavior.
-      '@angular-eslint/prefer-inject': 'off',
+      // Angular ESLint 22 added this recommendation; retain the workshop's
+      // migrated Eager change-detection behavior.
       '@angular-eslint/prefer-on-push-component-change-detection': 'off',
+      '@angular-eslint/prefer-signals': 'error',
+      '@angular-eslint/prefer-output-emitter-ref': 'error',
       '@angular-eslint/directive-selector': [
         'error',
         {

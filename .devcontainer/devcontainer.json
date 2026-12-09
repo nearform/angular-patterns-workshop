@@ -1,6 +1,6 @@
 {
-  // Image being used
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  // Node 24 image: its Node version satisfies engines.node in package.json
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   // Set minimum cpu
   "hostRequirements": {
     "cpus": 4

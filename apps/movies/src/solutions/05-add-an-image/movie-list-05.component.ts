@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { Movie05Service } from './movie-05.service';
 import { MatListModule } from '@angular/material/list';
@@ -33,7 +33,7 @@ import { MovieSummaryCard05Component } from './movie-summary-card-05.component';
   `,
 })
 export class MovieList05Component {
-  movies$ = this.moviesService.getPopular();
+  private moviesService = inject(Movie05Service);
 
-  constructor(private moviesService: Movie05Service) {}
+  movies$ = this.moviesService.getPopular();
 }

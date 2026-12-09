@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
   combineLatest,
   filter,
@@ -24,12 +24,13 @@ import { AuthService } from '../../app/services/auth.service';
   providedIn: 'root',
 })
 export class Movie10Service {
+  private api = inject(ApiService);
+  private authService = inject(AuthService);
+
   // Triggered after an update to the watchlist and used to re-trigger watchlist query
   private watchlistUpdated$ = new Subject<void>();
 
-  constructor(private api: ApiService, private authService: AuthService) {}
-
-  // See https://developers.themoviedb.org/3/movies/get-popular-movies
+  // See https://developer.themoviedb.org/reference/movie-popular-list
   getPopular() {
     return this.api.get<PagedApi<MovieSummaryApi>>('movie/popular').pipe(
       map(
@@ -47,7 +48,7 @@ export class Movie10Service {
     );
   }
 
-  // See https://developers.themoviedb.org/3/account/add-to-watchlist
+  // See https://developer.themoviedb.org/reference/account-add-to-watchlist
   postWatchlist(movieId: number, isAdding: boolean) {
     const userId = this.authService.currentUser()?.id;
     if (!userId) {
@@ -65,7 +66,7 @@ export class Movie10Service {
       .pipe(tap(() => this.watchlistUpdated$.next()));
   }
 
-  // See https://developers.themoviedb.org/3/account/get-movie-watchlist
+  // See https://developer.themoviedb.org/reference/account-watchlist-movies
   getUserWatchlist() {
     // This uses the `this.watchlistUpdated$` stream to re-trigger fetch
     return combineLatest([

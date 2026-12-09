@@ -1,10 +1,12 @@
 import {
   Component,
-  OnDestroy,
+  DestroyRef,
   OnInit,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
-import { delay, Subject, takeUntil } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { delay } from 'rxjs';
 import { Movie03Service } from './movie-03.service';
 
 @Component({
@@ -12,9 +14,9 @@ import { Movie03Service } from './movie-03.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `<p>Hello world!!!</p>`,
 })
-export class MovieList03Component implements OnInit, OnDestroy {
-  onDestroy$ = new Subject<void>();
-  constructor(private movieService: Movie03Service) {}
+export class MovieList03Component implements OnInit {
+  private movieService = inject(Movie03Service);
+  private destroyRef = inject(DestroyRef);
 
   ngOnInit() {
     this.movieService
@@ -23,15 +25,11 @@ export class MovieList03Component implements OnInit, OnDestroy {
         // Add a false delay to simulate a very slow network connection
         delay(10_000),
         // We close this stream early if the component is destroyed
-        takeUntil(this.onDestroy$),
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
         next: (data) => console.log(data),
         complete: () => console.log('complete'),
       });
-  }
-
-  ngOnDestroy() {
-    this.onDestroy$.next();
   }
 }

@@ -15,7 +15,7 @@ Open and follow the slide deck at https://nearform.github.io/angular-patterns-wo
 - A Node.js version [supported by Angular](https://angular.dev/reference/versions), matching `package.json`'s `engines.node` contract (`^22.22.3 || ^24.15.0 || >=26.0.0`)
   - With [nvm](https://github.com/nvm-sh/nvm), run `nvm install` and `nvm use` from the repository root to use the version pinned in `.nvmrc` (also used by CI)
   - Use the npm bundled with this Node.js version
-- An API key from [The Movie Database](https://developers.themoviedb.org/3/getting-started/authentication)
+- An API key from [The Movie Database](https://developer.themoviedb.org/docs/authentication-application)
 
 ### Setup
 

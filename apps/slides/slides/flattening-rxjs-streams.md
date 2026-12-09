@@ -32,7 +32,7 @@ this.returnsObservable().subscribe((success) => {
 // An Observable stream of paths
 const paths$ = of('/call-me-first', '/then-call-me');
 // Map value from source into inner Observable, when complete emit result and move to next
-const getResults$ = source.pipe(concatMap((path) => this.http.get(path)));
+const getResults$ = paths$.pipe(concatMap((path) => this.http.get(path)));
 
 getResults$.subscribe((response) => {
   // Will sequentially log the responses from the different paths
@@ -60,6 +60,27 @@ getResults$.subscribe((response) => {
 
 ---
 
+# Step 8: Subject
+
+<div class="dense">
+
+- An **RxJS** [`Subject`](https://rxjs.dev/guide/subject) allows you to create a simple read/write stream: an Observable that you can also push values into
+- To emit a value from a Subject, call its `next` method with either a value or without any argument if the Subject is typed as `Subject<void>`
+- This makes it a convenient way to turn UI events into a stream:
+
+```typescript
+const selectedId$ = new Subject<number>();
+
+selectedId$.subscribe((id) => console.log(id));
+
+// Logs 42
+selectedId$.next(42);
+```
+
+</div>
+
+---
+
 # Step 8: Exercise 💻
 
 <div class="dense">
@@ -69,6 +90,7 @@ getResults$.subscribe((response) => {
 - On component initialization subscribe to this stream and use a suitable **RxJs** operator to call the watchlist endpoint to add the movie to the user's watchlist
 - In flight requests should be cancelled when a new "Add to watchlist" click is received
 - Similar to the previous **unsubscribe** challenge, ensure that any in flight requests are cancelled on navigating away from the page
+- 💡 For this, `takeUntilDestroyed` must come after the flattening operator in the `pipe`
 
 </div>
 

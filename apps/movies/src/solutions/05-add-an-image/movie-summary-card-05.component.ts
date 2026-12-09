@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 
 import { MatCardModule } from '@angular/material/card';
 import { MovieSummary } from '@app/utilities';
@@ -10,13 +10,13 @@ import { MovieSummary } from '@app/utilities';
   template: `
     <mat-card>
       <mat-card-header>
-        <mat-card-title>{{ movie.title }}</mat-card-title>
+        <mat-card-title>{{ movie().title }}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <div class="flex">
-          <img [src]="movie.poster" [alt]="movie.title" />
+          <img [src]="movie().poster" [alt]="movie().title" />
           <p>
-            {{ movie.overview }}
+            {{ movie().overview }}
           </p>
         </div>
       </mat-card-content>
@@ -24,6 +24,5 @@ import { MovieSummary } from '@app/utilities';
   `,
 })
 export class MovieSummaryCard05Component {
-  @Input()
-  movie!: MovieSummary;
+  readonly movie = input.required<MovieSummary>();
 }

@@ -26,19 +26,21 @@ flowchart LR
 
 <div class="dense">
 
-- [`combineLatest`](https://rxjs.dev/api/operators/combineLatest) takes an array of Observables and transforms the latest values from all streams into a single stream
+- The [`combineLatest`](https://rxjs.dev/api/index/function/combineLatest) function takes an array of Observables and transforms the latest values from all streams into a single stream
 - Subsequent transforms (using the `pipe` method) will receive the latest values as a tuple: `[valueFromObs1, valueFromObs2]` to be transformed based on the function return value
-- When using this operator, all supplied streams must emit at least a single value before any downstream values will be emitted
+- When using this function, all supplied streams must emit at least a single value before any downstream values will be emitted
 - For this reason `startWith` can be very useful to avoid blocking the stream:
 
 ```typescript
-const myObservable = combineLatest(
+const myObservable = combineLatest([
   functionThatReturnsMainData(),
   // Will allow the stream to start with `null` initially as the value for the stream
-  functionThatReturnsSecondaryData().pipe(startWith(null))
-).pipe(([mainData, secondaryDataPossiblyNull]) => {
-  // Combine the two streams
-});
+  functionThatReturnsSecondaryData().pipe(startWith(null)),
+]).pipe(
+  map(([mainData, secondaryDataPossiblyNull]) => {
+    // Combine the latest values from the two streams
+  }),
+);
 ```
 
 </div>
@@ -49,11 +51,11 @@ const myObservable = combineLatest(
 
 <div class="dense">
 
-- Create a service method in the movies service that retrieves the list of movies that the user has added to their watchlist by calling the `account/${userId}/watchlist/movies` endpoint ([TMDB API Documentation](https://developers.themoviedb.org/3/account/get-movie-watchlist))
+- Create a service method in the movies service that retrieves the list of movies that the user has added to their watchlist by calling the `account/${userId}/watchlist/movies` endpoint ([TMDB API Documentation](https://developer.themoviedb.org/reference/account-watchlist-movies))
 - 💡 The `user$` prop from `AuthService` can be used to get the user id (`user$.pipe(map((user) => user?.id))`)
 - 💡 You only need to return a list of movie ids which can be extracted from the returned payload
-- Use the `combineLatest` operator in the movie list component to combine the two streams
-- 💡 You can use the helper function `withWatchlistFlag` (from `@app/utilities`) to combine the arrays from the two streams, e.g. `withWatchListFlag(moviesQuery.data, watchListQuery.data)`
+- Use the `combineLatest` function in the movie list component to combine the two streams
+- 💡 You can use the helper function `withWatchlistFlag` (from `@app/utilities`) to combine the arrays from the two streams, e.g. `withWatchlistFlag(moviesQuery.data, watchlistQuery.data)`
 - Use the boolean flag that is now included in each movie summary object to disable the "Add to watchlist" button if the movie is already on the user's watchlist
 
 </div>

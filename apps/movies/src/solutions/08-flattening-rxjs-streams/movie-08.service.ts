@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { map, startWith, throwError } from 'rxjs';
 import { AuthService } from '../../app/services/auth.service';
 import { ApiService } from '../../app/services/api.service';
@@ -15,9 +15,10 @@ import {
   providedIn: 'root',
 })
 export class Movie08Service {
-  constructor(private api: ApiService, private authService: AuthService) {}
+  private api = inject(ApiService);
+  private authService = inject(AuthService);
 
-  // See https://developers.themoviedb.org/3/movies/get-popular-movies
+  // See https://developer.themoviedb.org/reference/movie-popular-list
   getPopular() {
     return this.api.get<PagedApi<MovieSummaryApi>>('movie/popular').pipe(
       map(
@@ -35,7 +36,7 @@ export class Movie08Service {
     );
   }
 
-  // See https://developers.themoviedb.org/3/account/add-to-watchlist
+  // See https://developer.themoviedb.org/reference/account-add-to-watchlist
   postWatchlist(movieId: number, isAdding: boolean) {
     const userId = this.authService.currentUser()?.id;
     if (!userId) {
