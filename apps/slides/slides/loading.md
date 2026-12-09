@@ -18,7 +18,7 @@
 - Create a loading indicator for the popular movies request
 - You can update the movies service to manage a loading state and data collection using the `map` operator
 - You can initialise the stream to set loading to `true` using the `startWith` operator
-- 💡 You will need to update the movie list template to use the new loading and data properties from the service. Use structural directives to conditionally show the loading indicator or data
+- 💡 You will need to update the movie list template to use the new loading and data properties from the service. Use `@if` blocks to conditionally show the loading indicator or data
 
 </div>
 
