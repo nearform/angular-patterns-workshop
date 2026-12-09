@@ -12,7 +12,7 @@ Open and follow the slide deck at https://nearform.github.io/angular-patterns-wo
 
 ### Requirements
 
-- Node.js 24.19.0 or a newer 24.x release, matching `package.json`'s `engines.node` contract (`^24.19.0`)
+- A Node.js version [supported by Angular](https://angular.dev/reference/versions), matching `package.json`'s `engines.node` contract (`^22.22.3 || ^24.15.0 || >=26.0.0`)
   - With [nvm](https://github.com/nvm-sh/nvm), run `nvm install` and `nvm use` from the repository root to use the version pinned in `.nvmrc` (also used by CI)
   - Use the npm bundled with this Node.js version
 - An API key from [The Movie Database](https://developer.themoviedb.org/docs/authentication-application)
